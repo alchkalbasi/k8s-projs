@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekend Poll · Results</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/results.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <span class="brand">Weekend Poll</span>
+    </header>
+    <h1>Poll results</h1>
+    <p id="total" class="intro">Loading votes…</p>
+    <section class="tally" aria-label="Votes by destination" hidden>
+      <div class="result mountains">
+        <div><h2>Mountains</h2><p id="mountains-label"></p></div>
+        <progress id="mountains" max="100" value="0" aria-label="Mountains share"></progress>
+      </div>
+      <div class="result coast">
+        <div><h2>Coast</h2><p id="coast-label"></p></div>
+        <progress id="coast" max="100" value="0" aria-label="Coast share"></progress>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <noscript>Enable JavaScript to see the vote tally.</noscript>
+  </main>
+</body>
+</html>

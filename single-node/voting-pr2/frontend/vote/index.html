@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekend Poll · Vote</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/vote.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <span class="brand">Weekend Poll</span>
+      <a href="{{ result_url }}">View results <span aria-hidden="true">↗</span></a>
+    </header>
+    <h1>Where would you spend the weekend?</h1>
+    <p class="intro">Pick one. You can change your vote from this browser.</p>
+    <form id="ballot">
+      <fieldset>
+        <legend class="sr-only">Choose a destination</legend>
+        <div class="choices">
+          <label class="choice mountains">
+            <input type="radio" name="choice" value="mountains" required>
+            <span>Mountains</span>
+          </label>
+          <label class="choice coast">
+            <input type="radio" name="choice" value="coast" required>
+            <span>Coast</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit">Cast vote</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+    <noscript>Enable JavaScript to cast a vote.</noscript>
+  </main>
+</body>
+</html>

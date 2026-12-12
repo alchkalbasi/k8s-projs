@@ -34,15 +34,15 @@ Follow [KUBERNETES.md](KUBERNETES.md) from `single-node/voting-pr2`. Use context
 - [x] Write `k8s/db.yaml` with headless Service `db` on port 5432 and a one-replica PostgreSQL StatefulSet.
 - [x] Add the `pgdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/var/lib/postgresql/data`.
 - [x] Mount `voting-schema` read-only at `/docker-entrypoint-initdb.d` and retain the default StatefulSet claim retention behavior.
-- [ ] Write `k8s/redis.yaml` with headless Service `redis` on port 6379 and a one-replica Redis StatefulSet using the Compose Redis command array.
-- [ ] Add the `redisdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/data`.
+- [x] Write `k8s/redis.yaml` with headless Service `redis` on port 6379 and a one-replica Redis StatefulSet using the Compose Redis command array.
+- [x] Add the `redisdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/data`.
 
 ## 5. Write application Deployments and Services
 
-- [ ] Write `k8s/vote.yaml` with a one-replica Deployment, image `voting-vote:0.1.0`, port 8080, `REDIS_HOST=redis`, and `RESULT_URL=http://localhost:5001`.
-- [ ] Add ClusterIP Service `vote` with port 8080 targeting port 8080.
-- [ ] Write `k8s/result.yaml` with a one-replica Deployment, image `voting-result:0.1.0`, port 8080, `POSTGRES_HOST=db`, and database Secret references.
-- [ ] Add ClusterIP Service `result` with port 8080 targeting port 8080.
+- [x] Write `k8s/vote.yaml` with a one-replica Deployment, image `voting-vote:0.1.0`, port 8080, `REDIS_HOST=redis`, and `RESULT_URL=http://localhost:5001`.
+- [x] Add ClusterIP Service `vote` with port 8080 targeting port 8080.
+- [x] Write `k8s/result.yaml` with a one-replica Deployment, image `voting-result:0.1.0`, port 8080, `POSTGRES_HOST=db`, and database Secret references.
+- [x] Add ClusterIP Service `result` with port 8080 targeting port 8080.
 - [ ] Write `k8s/worker.yaml` with a one-replica Deployment, image `voting-worker:0.1.0`, probe port 8080, `REDIS_HOST=redis`, `POSTGRES_HOST=db`, and database Secret references.
 - [ ] Add `wait-for-db` init containers to result and worker using `postgres:17-alpine`, the database Secret references, and the authenticated schema query loop from the walkthrough.
 

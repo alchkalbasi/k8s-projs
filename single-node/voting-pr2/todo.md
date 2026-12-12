@@ -29,11 +29,11 @@ Follow [KUBERNETES.md](KUBERNETES.md) from `single-node/voting-pr2`. Use context
 
 ## 4. Write persistent workloads and Services
 
-- [ ] Create a local `k8s/` directory.
-- [ ] Set namespace `voting-pr2` and matching Pod labels, controller selectors, and Service selectors.
-- [ ] Write `k8s/db.yaml` with headless Service `db` on port 5432 and a one-replica PostgreSQL StatefulSet.
-- [ ] Add the `pgdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/var/lib/postgresql/data`.
-- [ ] Mount `voting-schema` read-only at `/docker-entrypoint-initdb.d` and retain the default StatefulSet claim retention behavior.
+- [x] Create a local `k8s/` directory.
+- [x] Define namespace `voting-pr2` and [matching Pod labels, controller selectors, and Service selectors](k8s/README.md) for the manifests below.
+- [x] Write `k8s/db.yaml` with headless Service `db` on port 5432 and a one-replica PostgreSQL StatefulSet.
+- [x] Add the `pgdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/var/lib/postgresql/data`.
+- [x] Mount `voting-schema` read-only at `/docker-entrypoint-initdb.d` and retain the default StatefulSet claim retention behavior.
 - [ ] Write `k8s/redis.yaml` with headless Service `redis` on port 6379 and a one-replica Redis StatefulSet using the Compose Redis command array.
 - [ ] Add the `redisdata` claim template with `ReadWriteOnce`, StorageClass `standard`, and `1Gi`. Mount it at `/data`.
 

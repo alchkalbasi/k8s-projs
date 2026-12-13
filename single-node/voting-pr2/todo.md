@@ -43,17 +43,17 @@ Follow [KUBERNETES.md](KUBERNETES.md) from `single-node/voting-pr2`. Use context
 - [x] Add ClusterIP Service `vote` with port 8080 targeting port 8080.
 - [x] Write `k8s/result.yaml` with a one-replica Deployment, image `voting-result:0.1.0`, port 8080, `POSTGRES_HOST=db`, and database Secret references.
 - [x] Add ClusterIP Service `result` with port 8080 targeting port 8080.
-- [ ] Write `k8s/worker.yaml` with a one-replica Deployment, image `voting-worker:0.1.0`, probe port 8080, `REDIS_HOST=redis`, `POSTGRES_HOST=db`, and database Secret references.
-- [ ] Add `wait-for-db` init containers to result and worker using `postgres:17-alpine`, the database Secret references, and the authenticated schema query loop from the walkthrough.
+- [x] Write `k8s/worker.yaml` with a one-replica Deployment, image `voting-worker:0.1.0`, probe port 8080, `REDIS_HOST=redis`, `POSTGRES_HOST=db`, and database Secret references.
+- [x] Add `wait-for-db` init containers to result and worker using `postgres:17-alpine`, the database Secret references, and the authenticated schema query loop from the walkthrough.
 
 ## 6. Set resources and probes
 
-- [ ] Apply the walkthrough's CPU and memory requests and limits to every application, data, and init container.
-- [ ] Add HTTP startup and liveness probes for `/healthz` and readiness probes for `/readyz` on port 8080 to vote, result, and worker.
-- [ ] Add Redis startup, liveness, and readiness exec probes using `redis-cli ping`.
-- [ ] Add PostgreSQL startup and liveness exec probes using `pg_isready -h 127.0.0.1 -p 5432`.
-- [ ] Add a PostgreSQL readiness exec probe using the authenticated schema query in the walkthrough.
-- [ ] Configure startup probes with a 2-second period and 30 allowed failures. Configure liveness with a 10-second period and readiness with a 5-second period, both with a 4-second timeout and three allowed failures.
+- [x] Apply the walkthrough's CPU and memory requests and limits to every application, data, and init container.
+- [x] Add HTTP startup and liveness probes for `/healthz` and readiness probes for `/readyz` on port 8080 to vote, result, and worker.
+- [x] Add Redis startup, liveness, and readiness exec probes using `redis-cli ping`.
+- [x] Add PostgreSQL startup and liveness exec probes using `pg_isready -h 127.0.0.1 -p 5432`.
+- [x] Add a PostgreSQL readiness exec probe using the authenticated schema query in the walkthrough.
+- [x] Configure startup probes with a 2-second period and 30 allowed failures. Configure liveness with a 10-second period and readiness with a 5-second period, both with a 4-second timeout and three allowed failures.
 - [ ] Inspect Pod `status.qosClass` after deployment and confirm Burstable QoS.
 
 ## 7. Deploy and verify

@@ -54,19 +54,19 @@ Follow [KUBERNETES.md](KUBERNETES.md) from `single-node/voting-pr2`. Use context
 - [x] Add PostgreSQL startup and liveness exec probes using `pg_isready -h 127.0.0.1 -p 5432`.
 - [x] Add a PostgreSQL readiness exec probe using the authenticated schema query in the walkthrough.
 - [x] Configure startup probes with a 2-second period and 30 allowed failures. Configure liveness with a 10-second period and readiness with a 5-second period, both with a 4-second timeout and three allowed failures.
-- [ ] Inspect Pod `status.qosClass` after deployment and confirm Burstable QoS.
+- [x] Inspect Pod `status.qosClass` after deployment and confirm Burstable QoS.
 
 ## 7. Deploy and verify
 
-- [ ] Validate `k8s/` using `kubectl --context kind-voting -n voting-pr2 apply --dry-run=server -f k8s/`.
-- [ ] Apply all five manifest files.
-- [ ] Wait for StatefulSets `db` and `redis` and Deployments `vote`, `result`, and `worker` to finish rolling out.
-- [ ] Inspect Pods, Services, PVCs, and EndpointSlices.
-- [ ] Verify claims `pgdata-db-0` and `redisdata-redis-0` are Bound.
-- [ ] Inspect `wait-for-db` init container logs and observe startup waiting if possible.
-- [ ] Forward Service `vote` from local port 5000 to port 8080 and Service `result` from local port 5001 to port 8080 in separate terminals.
-- [ ] Open the voting page, cast a vote, and follow the results link.
-- [ ] Run `python3 scripts/smoke.py` while the poll is idle.
+- [x] Validate `k8s/` using `kubectl --context kind-voting -n voting-pr2 apply --dry-run=server -f k8s/`.
+- [x] Apply all five manifest files.
+- [x] Wait for StatefulSets `db` and `redis` and Deployments `vote`, `result`, and `worker` to finish rolling out.
+- [x] Inspect Pods, Services, PVCs, and EndpointSlices.
+- [x] Verify claims `pgdata-db-0` and `redisdata-redis-0` are Bound.
+- [x] Inspect `wait-for-db` init container logs and observe startup waiting if possible.
+- [x] Forward Service `vote` from local port 5000 to port 8080 and Service `result` from local port 5001 to port 8080 in separate terminals.
+- [x] Open the voting page, cast a vote, and follow the results link.
+- [x] Run `python3 scripts/smoke.py` while the poll is idle.
 
 ## 8. Prove persistence and diagnose failures
 

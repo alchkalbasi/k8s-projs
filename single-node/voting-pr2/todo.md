@@ -72,20 +72,12 @@ Follow [KUBERNETES.md](KUBERNETES.md) from `single-node/voting-pr2`. Use context
 
 Restore healthy rollout status after each drill before starting the next one.
 
-- [ ] Capture the idle tally and the UIDs of Pod `db-0` and PVC `pgdata-db-0`.
-- [ ] Delete Pod `db-0`, wait for recovery, and verify a new Pod UID, the same PVC UID, and identical tallies.
-- [ ] Temporarily set the worker init container's password Secret key reference to `MISSING_PASSWORD`. Reapply and capture the init configuration error and event naming the missing key.
-- [ ] Restore the Secret key reference, reapply, and verify worker recovery.
-- [ ] Temporarily set the result container's memory request and limit to `8Mi`. Reapply and inspect termination state, events, and previous logs for `OOMKilled`. If needed, inspect Pending events or lower the limit further as described in the walkthrough.
-- [ ] Restore the original memory settings, reapply, verify recovery, and restart the result port-forward if needed.
-- [ ] Scale worker to zero and wait for its Pod to terminate.
-- [ ] Cast a vote from a fresh browser session, confirm the tally holds, and inspect Redis stream length with `redis-cli XLEN votes`.
-- [ ] Scale worker back to one, wait for rollout, and verify the tally increases by one and the stream drains.
-
-## 9. Record evidence and finish
-
-- [ ] Record each drill's starting configuration, change, observed resource state and events, and recovery evidence.
-- [ ] Compare namespace, database storage, credential references, probes, resource sizing, and database startup ordering against the chosen baseline.
-- [ ] Save the experiment results and stop both port-forwards.
-- [ ] Choose whether to keep the cluster for further exercises or delete it with `kind delete cluster --name voting`, which removes its node-local data.
-
+- [x] Capture the idle tally and the UIDs of Pod `db-0` and PVC `pgdata-db-0`.
+- [x] Delete Pod `db-0`, wait for recovery, and verify a new Pod UID, the same PVC UID, and identical tallies.
+- [x] Temporarily set the worker init container's password Secret key reference to `MISSING_PASSWORD`. Reapply and capture the init configuration error and event naming the missing key.
+- [x] Restore the Secret key reference, reapply, and verify worker recovery.
+- [x] Temporarily set the result container's memory request and limit to `8Mi`. Reapply and inspect termination state, events, and previous logs for `OOMKilled`. If needed, inspect Pending events or lower the limit further as described in the walkthrough.
+- [x] Restore the original memory settings, reapply, verify recovery, and restart the result port-forward if needed.
+- [x] Scale worker to zero and wait for its Pod to terminate.
+- [x] Cast a vote from a fresh browser session, confirm the tally holds, and inspect Redis stream length with `redis-cli XLEN votes`.
+- [x] Scale worker back to one, wait for rollout, and verify the tally increases by one and the stream drains.

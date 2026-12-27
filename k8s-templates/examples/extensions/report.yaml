@@ -1,0 +1,6 @@
+apiVersion: templates.example.com/v1
+kind: Report
+metadata:
+  name: weekly
+spec:
+  title: Weekly report

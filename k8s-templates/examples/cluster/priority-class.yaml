@@ -1,0 +1,8 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: example-batch
+value: -10
+globalDefault: false
+preemptionPolicy: Never
+description: Low-priority background jobs

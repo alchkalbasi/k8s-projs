@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-web
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: node-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: node-web
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 10001
+      containers:
+      - name: node-web
+        image: busybox:1.37.0
+        command:
+        - httpd
+        - -f
+        - -p
+        - '8080'
+        - -h
+        - /www
+        ports:
+        - name: http
+          containerPort: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            cpu: 250m
+            memory: 64Mi
+        startupProbe:
+          httpGet:
+            path: /
+            port: http
+          periodSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: http
+          periodSeconds: 15
+        volumeMounts:
+        - name: content
+          mountPath: /www
+      volumes:
+      - name: content
+        emptyDir: {}
+      initContainers:
+      - name: initialize
+        image: busybox:1.37.0
+        command:
+        - sh
+        - -ec
+        - test -f /www/index.html || echo "$HOSTNAME" > /www/index.html
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 32Mi
+          limits:
+            cpu: 250m
+            memory: 64Mi
+        volumeMounts:
+        - name: content
+          mountPath: /www
